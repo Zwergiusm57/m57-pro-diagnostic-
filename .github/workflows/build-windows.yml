@@ -1,0 +1,109 @@
+
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-windows.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Create project
+        shell: pwsh
+        run: |
+          dotnet new winforms -n M57ProDiagnostic -o M57ProDiagnostic --framework net8.0
+
+          @'
+          using System;
+          using System.Drawing;
+          using System.Net.Sockets;
+          using System.Threading.Tasks;
+          using System.Windows.Forms;
+
+          public class MainForm : Form
+          {
+              private readonly Label status = new Label();
+              private readonly Button connect = new Button();
+
+              public MainForm()
+              {
+                  Text = "M57 PRO DIAGNOSTIC";
+                  Size = new Size(520, 300);
+                  StartPosition = FormStartPosition.CenterScreen;
+                  BackColor = Color.FromArgb(25, 29, 36);
+                  ForeColor = Color.White;
+
+                  var title = new Label {
+                      Text = "BMW E61 535d - THOR WLAN",
+                      ForeColor = Color.White,
+                      Font = new Font("Arial", 16, FontStyle.Bold),
+                      AutoSize = true,
+                      Location = new Point(35, 35)
+                  };
+
+                  status.Text = "Nicht verbunden";
+                  status.ForeColor = Color.Orange;
+                  status.AutoSize = true;
+                  status.Location = new Point(35, 100);
+
+                  connect.Text = "THOR verbinden";
+                  connect.Location = new Point(35, 145);
+                  connect.Size = new Size(180, 42);
+                  connect.Click += async (s, e) => await ConnectThor();
+
+                  Controls.Add(title);
+                  Controls.Add(status);
+                  Controls.Add(connect);
+              }
+
+              private async Task ConnectThor()
+              {
+                  connect.Enabled = false;
+                  status.Text = "Verbindung wird geprüft...";
+                  try
+                  {
+                      using var client = new TcpClient();
+                      var task = client.ConnectAsync("192.168.4.1", 23);
+                      if (await Task.WhenAny(task, Task.Delay(5000)) != task)
+                          throw new TimeoutException("Zeitüberschreitung");
+
+                      await task;
+                      status.Text = "THOR TCP Verbindung erfolgreich!";
+                      status.ForeColor = Color.LightGreen;
+                  }
+                  catch (Exception ex)
+                  {
+                      status.Text = "Verbindung fehlgeschlagen: " + ex.Message;
+                      status.ForeColor = Color.OrangeRed;
+                  }
+                  finally
+                  {
+                      connect.Enabled = true;
+                  }
+              }
+          }
+
+          public static class Program
+          {
+              [STAThread]
+              public static void Main()
+              {
+                  ApplicationConfiguration.Initialize();
+                  Application.Run(new MainForm());
+              }
+          }
+          '@ | Set-Content M57ProDiagnostic/Program.cs
+
+      - name: Build EXE
+        run: dotnet publish M57ProDiagnostic/M57ProDiagnostic.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: M57-PRO-DIAGNOSTIC-Windows
+          path: publish/M57ProDiagnostic.exe
