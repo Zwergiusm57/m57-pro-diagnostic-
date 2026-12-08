@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="M57 PRO">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>M57 PRO DIAGNOSTIC</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">M57</div><div><b>M57 PRO</b><small>DIAGNOSTIC SYSTEM</small></div></div>
+      <div class="vehicle-mini"><span class="eyebrow">FAHRZEUGPROFIL</span><b>BMW 535d E61</b><small>LCI · 2008 · M57N2 · 6HP28</small></div>
+      <nav>
+        <button class="nav-btn active" data-page="dashboard">▦ <span>Cockpit</span></button>
+        <button class="nav-btn" data-page="diagnose">⌕ <span>Diagnose</span></button>
+        <button class="nav-btn" data-page="live">◉ <span>Live-Daten</span></button>
+        <button class="nav-btn" data-page="assistant">✳ <span>KI-Assistent</span></button>
+        <button class="nav-btn" data-page="history">▤ <span>Fahrzeugakte</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="dot muted"></span> Lokaler Prototyp · keine OBD-Verbindung</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">BMW E-SERIES / M57N2</span><h1 id="page-title">Fahrzeug-Cockpit</h1></div>
+        <div class="top-status"><span class="dot muted"></span><span id="connection-label">Nicht verbunden</span></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div class="hero-copy"><span class="eyebrow blue">DEIN FAHRZEUG</span><h2>BMW 535d <em>Touring</em></h2><p>E61 Facelift · Baujahr 2008 · M57N2 Biturbo</p>
+            <div class="hero-tags"><span>Diesel</span><span>6HP28 Sportautomatik</span><span>Heckantrieb</span></div>
+          </div>
+          <div class="hero-art"><div class="ring"></div><div class="hero-car">535<span>d</span></div><small>M57 PRO EDITION</small></div>
+        </div>
+
+        <div class="section-head"><div><span class="eyebrow">START</span><h2>Diagnose auswählen</h2></div><span class="muted-text">Wähle einen Bereich</span></div>
+        <div class="action-grid">
+          <button class="action-card featured" data-goto="diagnose" data-mode="full"><span class="card-icon">⌕</span><b>Komplettdiagnose</b><small>Alle erreichbaren Steuergeräte prüfen</small><span class="card-arrow">↗</span></button>
+          <button class="action-card" data-goto="diagnose" data-mode="DDE"><span class="card-icon">◉</span><b>Motor · DDE</b><small>M57, Ladedruck, Raildruck, Luftmasse</small><span class="card-arrow">↗</span></button>
+          <button class="action-card" data-goto="diagnose" data-mode="EGS"><span class="card-icon">⚙</span><b>Getriebe · EGS</b><small>6HP28, Schaltung und Wandler</small><span class="card-arrow">↗</span></button>
+          <button class="action-card" data-goto="diagnose" data-mode="CAS"><span class="card-icon">▣</span><b>Karosserie · CAS</b><small>Startfreigabe, Schlüssel, Wegfahrsperre</small><span class="card-arrow">↗</span></button>
+          <button class="action-card" data-goto="diagnose" data-mode="DSC"><span class="card-icon">◇</span><b>DSC / ABS</b><small>Fahrdynamik und Raddrehzahlen</small><span class="card-arrow">↗</span></button>
+          <button class="action-card" data-goto="diagnose" data-mode="other"><span class="card-icon">▦</span><b>Weitere Steuergeräte</b><small>FRM, LM, KOMBI, PDC und mehr</small><span class="card-arrow">↗</span></button>
+        </div>
+
+        <div class="lower-grid">
+          <div class="panel">
+            <div class="panel-head"><div><span class="eyebrow">VERBINDUNG</span><h3>THOR Adapter</h3></div><span class="pill warning" id="adapter-pill">OFFLINE</span></div>
+            <p class="muted-text">Verbinde dein iPhone oder deinen Laptop mit dem WLAN des THOR-Adapters. Diese Projektversion zeigt zunächst die Oberfläche; die Adapter-Kommunikation ist noch nicht implementiert.</p>
+            <button class="primary-btn" id="connect-btn">Verbindung vorbereiten</button>
+            <p class="tiny-note" id="connect-note">Noch keine Verbindung zum Fahrzeug hergestellt.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><span class="eyebrow">SCHNELLZUGRIFF</span><h3>KI-Fehleranalyse</h3></div><span class="pill blue-pill">ASSISTENT</span></div>
+            <p class="muted-text">Fehlercode oder Symptom eingeben. Der Assistent erstellt einen strukturierten Prüfplan und trennt Hinweise von bestätigten Messwerten.</p>
+            <button class="secondary-btn" data-goto="assistant">Assistent öffnen <span>↗</span></button>
+          </div>
+        </div>
+        <div class="disclaimer">Hinweis: Demo-Oberfläche. Angezeigte Statuswerte sind keine aus dem Fahrzeug ausgelesenen Daten.</div>
+      </section>
+
+      <section class="page" id="page-diagnose">
+        <div class="section-head"><div><span class="eyebrow">STEUERGERÄTE</span><h2 id="diagnose-heading">Diagnosezentrum</h2></div><span class="pill warning">NOCH NICHT VERBUNDEN</span></div>
+        <div class="notice"><b>Vorbereitung statt echter Auslesung</b><p>Die Auswahl und Bedienoberfläche sind vorbereitet. Echte BMW-spezifische Fehlercodes können erst nach Implementierung und Test des THOR-Protokolls gelesen werden.</p></div>
+        <div class="module-grid">
+          <div class="module"><span>DDE</span><b>Digital Diesel Electronics</b><small>Motorsteuergerät · M57N2</small><button data-module="DDE">Bereich auswählen</button></div>
+          <div class="module"><span>EGS</span><b>Elektronische Getriebesteuerung</b><small>Automatikgetriebe · 6HP28</small><button data-module="EGS">Bereich auswählen</button></div>
+          <div class="module"><span>CAS</span><b>Car Access System</b><small>Startfreigabe und Schlüssel</small><button data-module="CAS">Bereich auswählen</button></div>
+          <div class="module"><span>DSC</span><b>Stabilitätskontrolle</b><small>ABS, DSC und Raddrehzahlen</small><button data-module="DSC">Bereich auswählen</button></div>
+          <div class="module"><span>FRM / LM</span><b>Licht- und Fußraummodul</b><small>Beleuchtung und Bordnetz</small><button data-module="FRM / LM">Bereich auswählen</button></div>
+          <div class="module"><span>KOMBI</span><b>Kombiinstrument</b><small>Anzeigen und Warnmeldungen</small><button data-module="KOMBI">Bereich auswählen</button></div>
+          <div class="module"><span>PDC</span><b>Park Distance Control</b><small>Einparkhilfe und Sensoren</small><button data-module="PDC">Bereich auswählen</button></div>
+          <div class="module"><span>ALL</span><b>Komplettscan</b><small>Alle unterstützten Steuergeräte</small><button data-module="Komplettdiagnose">Komplettscan vorbereiten</button></div>
+        </div>
+        <div class="panel result-panel"><div class="panel-head"><h3 id="selected-module">Noch kein Steuergerät ausgewählt</h3><span class="pill">BEREIT</span></div><p class="muted-text" id="module-description">Wähle oben ein Steuergerät aus, um den Diagnoseablauf vorzubereiten.</p><div class="result-actions"><button class="primary-btn" id="scan-btn">Auslesen vorbereiten</button><button class="secondary-btn" data-goto="assistant">KI-Assistent</button></div><p class="tiny-note" id="scan-note">Es werden keine Daten vom Fahrzeug gelesen oder gelöscht.</p></div>
+      </section>
+
+      <section class="page" id="page-live">
+        <div class="section-head"><div><span class="eyebrow">MESSWERTE</span><h2>Live-Daten</h2></div><span class="pill warning">KEINE ECHTDATEN</span></div>
+        <div class="notice"><b>Live-Daten sind noch nicht verfügbar</b><p>Diese Kacheln zeigen die später vorgesehenen Messkanäle. Es werden bewusst keine Beispielwerte als echte Fahrzeugmessung dargestellt.</p></div>
+        <div class="live-grid">
+          <div class="live-card"><small>MOTOR-DREHZAHL</small><strong>— <i>rpm</i></strong><span>Quelle: DDE</span></div>
+          <div class="live-card"><small>Ladedruck Soll / Ist</small><strong>— <i>mbar</i></strong><span>Quelle: DDE</span></div>
+          <div class="live-card"><small>Raildruck Soll / Ist</small><strong>— <i>bar</i></strong><span>Quelle: DDE</span></div>
+          <div class="live-card"><small>Kühlmitteltemperatur</small><strong>— <i>°C</i></strong><span>Quelle: DDE</span></div>
+          <div class="live-card"><small>Luftmasse</small><strong>— <i>mg/Hub</i></strong><span>Quelle: DDE</span></div>
+          <div class="live-card"><small>Getriebeöltemperatur</small><strong>— <i>°C</i></strong><span>Quelle: EGS</span></div>
+          <div class="live-card"><small>Injektor-Korrektur</small><strong>— <i>mg/Hub</i></strong><span>Quelle: DDE</span></div>
+          <div class="live-card"><small>Gang / Schlupf</small><strong>—</strong><span>Quelle: EGS</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-assistant">
+        <div class="section-head"><div><span class="eyebrow">FEHLERLOKALISIERUNG</span><h2>KI-Reparaturassistent</h2></div><span class="pill blue-pill">M57 FOKUS</span></div>
+        <div class="assistant-layout">
+          <div class="panel assistant-form">
+            <label for="symptom">Fehlercode oder Symptom</label>
+            <textarea id="symptom" rows="5" placeholder="z. B. Leistungsverlust, Ladedruck zu niedrig, Fehlercode ..."></textarea>
+            <label for="conditions">Wann tritt der Fehler auf?</label>
+            <select id="conditions"><option>Immer</option><option>Nur kalt</option><option>Nur warm</option><option>Unter Last / Vollgas</option><option>Im Leerlauf</option><option>Gelegentlich / sporadisch</option></select>
+            <label for="work-done">Bereits geprüft oder repariert (optional)</label>
+            <textarea id="work-done" rows="3" placeholder="z. B. Unterdruckschläuche erneuert ..."></textarea>
+            <button class="primary-btn" id="analyze-btn">Prüfplan erstellen</button>
+            <p class="tiny-note">Die lokale Demo nutzt eine einfache Regel-Auswertung, kein verbundenes KI-Modell.</p>
+          </div>
+          <div class="panel analysis-panel"><div class="panel-head"><h3>Diagnose-Ergebnis</h3><span class="pill">PRÜFPLAN</span></div><div id="analysis-output" class="empty-state"><div class="empty-icon">✳</div><b>Noch keine Analyse</b><p>Beschreibe dein Symptom. Der Assistent schlägt erste Prüfungen vor, ohne einen Defekt als sicher zu behaupten.</p></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="section-head"><div><span class="eyebrow">FAHRZEUGDOKUMENTATION</span><h2>Digitale Fahrzeugakte</h2></div><span class="pill blue-pill">LOKAL GESPEICHERT</span></div>
+        <div class="history-layout">
+          <div class="panel">
+            <h3>Eintrag hinzufügen</h3>
+            <form id="history-form">
+              <label for="entry-type">Art des Eintrags</label><select id="entry-type"><option>Reparatur</option><option>Wartung</option><option>Teilewechsel</option><option>Fehler / Beobachtung</option></select>
+              <label for="entry-title">Titel</label><input id="entry-title" required placeholder="z. B. Thermostate erneuert">
+              <label for="entry-km">Kilometerstand</label><input id="entry-km" type="number" min="0" placeholder="z. B. 320000">
+              <label for="entry-date">Datum</label><input id="entry-date" type="date">
+              <label for="entry-notes">Notizen / Teilenummer</label><textarea id="entry-notes" rows="3" placeholder="Hersteller, Teilenummer, Befund ..."></textarea>
+              <button class="primary-btn" type="submit">Eintrag speichern</button>
+            </form>
+          </div>
+          <div class="panel"><div class="panel-head"><h3>Historie</h3><button class="text-btn" id="export-btn">Export JSON ↓</button></div><div id="history-list" class="history-list"><div class="empty-state"><b>Noch keine Einträge</b><p>Gespeicherte Reparaturen erscheinen hier auf diesem Gerät.</p></div></div></div>
+        </div>
+      </section>
+      <footer> M57 PRO DIAGNOSTIC <span>UNOFFICIAL PROJECT · NOT BMW AG</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
